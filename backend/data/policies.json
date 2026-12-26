@@ -1,0 +1,68 @@
+[
+  {
+    "chunk_id": "POL-GEN-001",
+    "policy_section": "General Return Window",
+    "category": "General",
+    "content": "Standard return and refund claims must be raised within 10 calendar days of confirmed delivery. Claims submitted after 10 days require manual review unless covered under manufacturer warranty."
+  },
+  {
+    "chunk_id": "POL-GEN-002",
+    "policy_section": "Auto-Approval Threshold",
+    "category": "General",
+    "content": "Low-risk claims under INR 2,000 from customers with zero prior claims in the past 90 days and a valid delivery window qualify for automated approval, subject to clean evidence checks."
+  },
+  {
+    "chunk_id": "POL-GEN-003",
+    "policy_section": "High-Value Claim Escalation",
+    "category": "General",
+    "content": "Any refund or replacement claim exceeding INR 5,000 must be routed for manual review with GST invoice verification and unboxing or damage photo proof."
+  },
+  {
+    "chunk_id": "POL-FRAUD-001",
+    "policy_section": "Duplicate Evidence Check",
+    "category": "General",
+    "content": "Uploaded claim images are checked against historical evidence using SHA-256 exact hashing and visual embedding similarity. Reused photos trigger mandatory manual review or rejection."
+  },
+  {
+    "chunk_id": "POL-FRAUD-002",
+    "policy_section": "Repeat Claims & Velocity",
+    "category": "General",
+    "content": "Customers filing 3 or more claims within a rolling period, or submitting multiple claims against the same order_id, are flagged for elevated fraud risk and excluded from auto-approval."
+  },
+  {
+    "chunk_id": "POL-ELEC-001",
+    "policy_section": "Electronics Damage & Empty Box",
+    "category": "Electronics",
+    "content": "Electronics claims for EMPTY_BOX, DAMAGED_ON_ARRIVAL, or MISSING_ACCESSORY must be reported within 48 hours (2 days) of delivery where Open Box Delivery applies, with serial number clearly visible."
+  },
+  {
+    "chunk_id": "POL-ELEC-002",
+    "policy_section": "Electronics Defective Product",
+    "category": "Electronics",
+    "content": "DEFECTIVE_PRODUCT claims for Electronics within 7 days of delivery are eligible for brand technician inspection or replacement before full refund processing."
+  },
+  {
+    "chunk_id": "POL-FASH-001",
+    "policy_section": "Fashion & Footwear Returns",
+    "category": "Fashion",
+    "content": "Fashion items returned for SIZE_FIT_ISSUE or WRONG_ITEM must retain original price tags, brand packaging, and show no signs of wear. Return window is 10 days."
+  },
+  {
+    "chunk_id": "POL-FOOT-001",
+    "policy_section": "Footwear Condition Verification",
+    "category": "Footwear",
+    "content": "Footwear claims must include clear sole and box-label photos within 10 days of delivery. Scuffed outsoles or missing shoe boxes disqualify instant refunds."
+  },
+  {
+    "chunk_id": "POL-HOME-001",
+    "policy_section": "Home & Kitchen Transit Damage",
+    "category": "Home & Kitchen",
+    "content": "Breakage or transit damage in Home & Kitchen products requires photos of both the damaged item and outer shipping carton within 7 days of delivery."
+  },
+  {
+    "chunk_id": "POL-BEAU-001",
+    "policy_section": "Beauty Hygiene & Seal Policy",
+    "category": "Beauty",
+    "content": "Beauty products are non-returnable once unsealed unless the customer received a WRONG_ITEM, expired batch, or DAMAGED_ON_ARRIVAL leak reported within 5 days."
+  }
+]

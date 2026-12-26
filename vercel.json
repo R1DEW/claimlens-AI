@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    {
+      "source": "/svc/api/(.*)",
+      "destination": "/api/index.py"
+    }
+  ]
+}
