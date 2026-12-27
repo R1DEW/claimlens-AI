@@ -1,0 +1,120 @@
+{
+  "model_name": "logreg",
+  "model_version": "1.0.0",
+  "created_at_utc": "2026-12-26T12:12:57.023984+00:00",
+  "feature_columns": [
+    "claim_amount_inr",
+    "days_since_delivery",
+    "prior_claims_count",
+    "category",
+    "claim_reason"
+  ],
+  "numeric_columns": [
+    "claim_amount_inr",
+    "days_since_delivery",
+    "prior_claims_count"
+  ],
+  "categorical_columns": [
+    "category",
+    "claim_reason"
+  ],
+  "categories": [
+    "Beauty",
+    "Electronics",
+    "Fashion",
+    "Footwear",
+    "Home & Kitchen"
+  ],
+  "claim_reasons": [
+    "DAMAGED_ON_ARRIVAL",
+    "DEFECTIVE_PRODUCT",
+    "EMPTY_BOX",
+    "MISSING_ACCESSORY",
+    "SIZE_FIT_ISSUE",
+    "WRONG_ITEM"
+  ],
+  "target_positive_label": "FRAUDULENT",
+  "is_synthetic": true,
+  "row_counts": {
+    "total": 400,
+    "train_split": 300,
+    "holdout_split": 100,
+    "fraudulent": 127,
+    "legitimate": 273,
+    "duplicate_sha256_rows": 64,
+    "duplicate_sha256_groups": 30
+  },
+  "oof_comparison": [
+    {
+      "name": "logreg",
+      "roc_auc": 0.7946,
+      "pr_auc": 0.6525,
+      "brier_score": 0.1656,
+      "log_loss": 0.501,
+      "ece": 0.0483
+    },
+    {
+      "name": "rf",
+      "roc_auc": 0.8011,
+      "pr_auc": 0.6487,
+      "brier_score": 0.1672,
+      "log_loss": 0.5028,
+      "ece": 0.0526
+    },
+    {
+      "name": "rf_sigmoid_calibrated",
+      "roc_auc": 0.796,
+      "pr_auc": 0.6464,
+      "brier_score": 0.1657,
+      "log_loss": 0.4963,
+      "ece": 0.0518
+    }
+  ],
+  "holdout_metrics": {
+    "roc_auc": 0.7505,
+    "pr_auc": 0.5357,
+    "brier_score": 0.1861,
+    "log_loss": 0.555,
+    "ece": 0.0593,
+    "reliability_bins": [
+      {
+        "bin": "0.00-0.20",
+        "count": 40,
+        "mean_pred": 0.1011,
+        "observed_rate": 0.1
+      },
+      {
+        "bin": "0.20-0.40",
+        "count": 26,
+        "mean_pred": 0.2954,
+        "observed_rate": 0.3077
+      },
+      {
+        "bin": "0.40-0.60",
+        "count": 17,
+        "mean_pred": 0.4978,
+        "observed_rate": 0.6471
+      },
+      {
+        "bin": "0.60-0.80",
+        "count": 15,
+        "mean_pred": 0.6909,
+        "observed_rate": 0.5333
+      },
+      {
+        "bin": "0.80-1.00",
+        "count": 2,
+        "mean_pred": 0.83,
+        "observed_rate": 0.5
+      }
+    ]
+  },
+  "onnx_parity_max_abs_diff": 1.2e-07,
+  "onnx_size_kb": 1.66,
+  "versions": {
+    "scikit_learn": "1.10.0",
+    "skl2onnx": "1.21.0",
+    "onnxruntime": "1.32.0"
+  },
+  "notes": "Holdout metrics computed on the untouched 25% stratified split before final refit on all 400 synthetic rows. Stored risk_score values in Neon are produced directly by claim_risk.onnx and are in-sample for training demo display."
+}
